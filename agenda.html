@@ -12,16 +12,7 @@ permalink: agenda.html
   {% include "navigation.html" %}
 
   <main class="agenda-page">
-    <div class="agenda-switcher" role="tablist" aria-label="Agenda sections">
-      <button class="agenda-tab active" data-target="upcoming" aria-selected="true">upcoming</button>
-      <button class="agenda-tab" data-target="past" aria-selected="false">past</button>
-    </div>
 
-    <section class="agenda-panel active" id="upcoming">
-     
-    </section>
-
-    <section class="agenda-panel" id="past">
        <article class="agenda-item">
         <h3> <a href="https://www.pigeonpublishing.de/beitraege/brixen-nordtirol">22nd December, pigeonpublishing</a></h3>
         <p>publication of one poem</p>
@@ -70,24 +61,6 @@ permalink: agenda.html
       
       
     </section>
-  </main><script>
-    const tabs = document.querySelectorAll('.agenda-tab');
-    const panels = document.querySelectorAll('.agenda-panel');
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.target;
-
-        tabs.forEach(button => {
-          button.classList.toggle('active', button === tab);
-          button.setAttribute('aria-selected', String(button === tab));
-        });
-
-        panels.forEach(panel => {
-          panel.classList.toggle('active', panel.id === target);
-        });
-      });
-    });
-  </script>
+  </main>
 </body>
 </html>
