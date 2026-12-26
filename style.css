@@ -378,7 +378,6 @@ body:not(.home-page) .hero-screen {
   width: min(100%, 1408px);
   max-width: 1408px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 2.4vw, 28.8px);
 }
 
 .detail-gallery {
