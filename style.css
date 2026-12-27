@@ -1,6 +1,6 @@
 :root {
   --text-color: #111;
-  --bg-color: #ADD8E6;
+  --bg-color: #fff;
   --border-color: #ddd;
   --nav-size: clamp(1.2rem, 2vw, 2.1rem);
 }
@@ -273,6 +273,14 @@ body:not(.home-page) .hero-screen {
   overflow-x: hidden;
 }
 
+body.studio-background {
+  background-image: url("images/studio1.jpg");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -465,6 +473,10 @@ body:not(.home-page) .hero-screen {
 
   body.projects-page {
     padding: 0;
+  }
+
+  body.studio-background {
+    background-image: none;
   }
 
   body.projects-page > main.projects-page {
