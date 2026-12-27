@@ -316,7 +316,7 @@ body:not(.home-page) .hero-screen {
 }
 
 .gallery-link {
-  border-radius: 190px;
+  border-radius: 120px;
   isolation: isolate;
 }
 
