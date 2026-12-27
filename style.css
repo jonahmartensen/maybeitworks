@@ -460,9 +460,9 @@ body:not(.home-page) .hero-screen {
     inset: 0;
     z-index: 2;
 
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
+    display: center;
+    align-items: center;
+    justify-content: center;
 
     padding: 20px;
 
