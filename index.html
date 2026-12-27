@@ -11,7 +11,7 @@ permalink: index.html
 
 <body class="home-page">
   <main class="hero-screen">
-    <img id="hero-image" class="hero-image" src="images/freund2.jpg" alt="Featured artwork">
+    <img class="hero-image" src="images/freund2.jpg" alt="Featured artwork">
 
     <div class="hero-overlay">
       <div class="hero-links">
@@ -23,62 +23,5 @@ permalink: index.html
     </div>
   </main>
 
-  <script>
-    const agendaLink = document.querySelector('[data-popup-target="agenda-popup"]');
-    const agendaPopup = document.getElementById('agenda-popup');
-    const closeAgendaPopup = agendaPopup.querySelector('[data-close-popup]');
-    const agendaTabs = agendaPopup.querySelectorAll('.agenda-tab');
-    const agendaPanels = agendaPopup.querySelectorAll('.agenda-panel');
-
-    function openAgendaPopup() {
-      agendaPopup.classList.add('visible');
-      agendaPopup.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeAgendaPopupHandler() {
-      agendaPopup.classList.remove('visible');
-      agendaPopup.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    if (agendaLink) {
-      agendaLink.addEventListener('click', (event) => {
-        event.preventDefault();
-        openAgendaPopup();
-      });
-    }
-
-    if (closeAgendaPopup) {
-      closeAgendaPopup.addEventListener('click', closeAgendaPopupHandler);
-    }
-
-    agendaPopup.addEventListener('click', (event) => {
-      if (event.target === agendaPopup) {
-        closeAgendaPopupHandler();
-      }
-    });
-
-    agendaTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.target;
-
-        agendaTabs.forEach((button) => {
-          button.classList.toggle('active', button === tab);
-          button.setAttribute('aria-selected', String(button === tab));
-        });
-
-        agendaPanels.forEach((panel) => {
-          panel.classList.toggle('active', panel.id === target);
-        });
-      });
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && agendaPopup.classList.contains('visible')) {
-        closeAgendaPopupHandler();
-      }
-    });
-  </script>
 </body>
 </html>
