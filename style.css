@@ -1,6 +1,6 @@
 :root {
   --text-color: #111;
-  --bg-color: #ffffff;
+  --bg-color: #ADD8E6;
   --border-color: #ddd;
   --nav-size: clamp(1.2rem, 2vw, 2.1rem);
 }
