@@ -18,7 +18,7 @@ body {
 }
 
 body {
-  font-family: Arial, sans-serif;
+ font-family: 'Bodoni Moda', serif;
   color: var(--text-color);
   background: var(--bg-color);
 }
