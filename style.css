@@ -274,7 +274,7 @@ body:not(.home-page) .hero-screen {
 }
 
 body.studio-background {
-  background-image: url("images/studio1.jpg");
+  background-image: url("images/backgroundtryout.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
