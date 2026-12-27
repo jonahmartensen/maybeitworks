@@ -429,7 +429,7 @@ body:not(.home-page) .hero-screen {
     height: 100%;
 
     overflow: hidden;
-    border-radius: 60px;
+    border-radius: 160px;
 
     isolation: isolate;
 }
