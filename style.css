@@ -325,7 +325,74 @@ body.studio-background {
 
 .gallery-link {
   border-radius: 120px;
+  clip-path: inset(0 round 120px);
   isolation: isolate;
+}
+
+.gallery-link--writing {
+  border-radius: 0;
+  clip-path: none;
+  aspect-ratio: 3600 / 2338;
+  pointer-events: none;
+}
+
+.gallery-link--writing .gallery-writing-base,
+.gallery-link--writing .gallery-writing-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.gallery-link--writing .gallery-writing-base {
+  z-index: 0;
+  border: 0;
+}
+
+.gallery-link--writing .gallery-writing-mask {
+  z-index: 1;
+  -webkit-mask-image: url("images/projectwriting/writing2.png");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("images/projectwriting/writing2.png");
+  mask-mode: alpha;
+  mask-size: 100% 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+.gallery-link--writing .gallery-overlay {
+  background: none;
+}
+
+.gallery-link.gallery-link--writing:hover img {
+  transform: none;
+}
+
+.gallery-link.gallery-link--writing .gallery-writing-hit-area:hover ~ img {
+  transform: scale(1.04);
+}
+
+.gallery-link--writing .gallery-writing-hit-area {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: ellipse(50% 50% at 50% 50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.gallery-link.gallery-transition-active {
+  position: fixed;
+  z-index: 3000;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: top left;
+  clip-path: none;
 }
 
 .gallery-item img,
@@ -338,7 +405,7 @@ body.studio-background {
   transition: transform 0.35s ease;
 }
 
-.gallery-item:hover img,
+.gallery-link:hover img,
 .detail-gallery-button:hover img {
   transform: scale(1.04);
 }
@@ -346,19 +413,6 @@ body.studio-background {
 body.projects-transitioning > header,
 body.projects-transitioning .gallery-item {
   pointer-events: none;
-}
-
-.gallery-transition-clone {
-  overflow: hidden;
-  transform-origin: top left;
-}
-
-.gallery-transition-clone img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
 }
 
 .gallery-overlay {

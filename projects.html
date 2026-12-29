@@ -6,9 +6,9 @@ permalink: projects.html
 <head>
   <title>JONAH MARTENSEN</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
-<body class="projects-page studio-background">
+<body class="projects-page">
  {% include "navigation.html" %}
 
   <main class="projects-page">
@@ -20,14 +20,16 @@ permalink: projects.html
         </a>
       </article>
       <article class="gallery-item">
-        <a class="gallery-link" href="tolayatrack.html" aria-label="Open freund project">
+        <a class="gallery-link" href="tolayatrack.html" data-prefetch-image="images/tolayatrack/tlat1.webp" aria-label="Open freund project">
           <img src="images/tolayatrack/tlat5.webp" alt="Friend work" loading="lazy" decoding="async">
           <div class="gallery-overlay">to lay a track</div>
         </a>
       </article>
        <article class="gallery-item">
-        <a class="gallery-link" href="writing.html" aria-label="Open freund project">
-          <img src="images/writing/writing1.png" alt="Friend work" loading="lazy" decoding="async">
+        <a class="gallery-link gallery-link--writing" href="writing.html" aria-label="Open writing project">
+          <span class="gallery-writing-hit-area" aria-hidden="true"></span>
+          <img class="gallery-writing-base" src="images/projectwriting/writing2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="gallery-writing-mask" src="images/writing/writing1.png" alt="Writing project page" loading="lazy" decoding="async">
           <div class="gallery-overlay">writing</div>
         </a>
       </article>
@@ -86,7 +88,7 @@ permalink: projects.html
         </a>
       </article>
       <article class="gallery-item">
-        <a class="gallery-link" href="horizont.html" aria-label="Open freund project">
+        <a class="gallery-link" href="horizont.html" data-prefetch-image="images/horizont/horizont1.webp" aria-label="Open freund project">
           <img src="images/horizont/horizont5.webp" alt="Friend work" loading="lazy" decoding="async">
           <div class="gallery-overlay">horizont, da sitzt ein kolkrabe und</div>
         </a>
