@@ -22,23 +22,37 @@ function initializeDetailModal() {
     return;
   }
 
-  const detailButtons = document.querySelectorAll('.detail-gallery-button');
+  const detailButtons = [...document.querySelectorAll('.detail-gallery-button')];
   const imageModalImage = imageModal.querySelector('img');
   const imageModalClose = imageModal.querySelector('.image-modal-close');
+  const previousButton = imageModal.querySelector('.image-modal-navigation--previous');
+  const nextButton = imageModal.querySelector('.image-modal-navigation--next');
+  let activeImageIndex = 0;
+
+  const showImage = (index) => {
+    activeImageIndex = (index + detailButtons.length) % detailButtons.length;
+    const activeButton = detailButtons[activeImageIndex];
+    imageModalImage.src = activeButton.dataset.image;
+    imageModalImage.alt = activeButton.querySelector('img')?.alt || 'Enlarged project detail';
+  };
 
   const hideImageModal = () => {
     imageModal.classList.remove('visible');
     imageModal.setAttribute('aria-hidden', 'true');
   };
 
-  detailButtons.forEach((button) => {
+  detailButtons.forEach((button, index) => {
     button.addEventListener('click', () => {
-      imageModalImage.src = button.dataset.image;
+      showImage(index);
       imageModal.classList.add('visible');
       imageModal.setAttribute('aria-hidden', 'false');
     });
   });
 
+  previousButton.hidden = detailButtons.length < 2;
+  nextButton.hidden = detailButtons.length < 2;
+  previousButton.addEventListener('click', () => showImage(activeImageIndex - 1));
+  nextButton.addEventListener('click', () => showImage(activeImageIndex + 1));
   imageModalClose.addEventListener('click', hideImageModal);
 
   imageModal.addEventListener('click', (event) => {
@@ -48,8 +62,18 @@ function initializeDetailModal() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && imageModal.classList.contains('visible')) {
+    if (!imageModal.classList.contains('visible')) {
+      return;
+    }
+
+    if (event.key === 'Escape') {
       hideImageModal();
+    } else if (event.key === 'ArrowLeft' && detailButtons.length > 1) {
+      event.preventDefault();
+      showImage(activeImageIndex - 1);
+    } else if (event.key === 'ArrowRight' && detailButtons.length > 1) {
+      event.preventDefault();
+      showImage(activeImageIndex + 1);
     }
   });
 }
